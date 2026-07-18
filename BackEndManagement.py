@@ -1,3 +1,4 @@
+import os
 from pydoc import classname
 
 from prettytable import PrettyTable
@@ -20,6 +21,11 @@ for task in dict_current.values() :
 for task in dict_done.values() :
     done.append(task)
 
+# def refreshLists():
+#     tasks = list(dict_tasks.values())
+#     current = list(dict_current.values())
+#     done = list(dict_done.values())
+
 def showTable ():
     t = PrettyTable()
     t.add_column("Tasks" ,tasks)
@@ -36,12 +42,18 @@ def saveInFiles():
         pickle.dump(dict_done,file)
 
 def loadFromFile():
-    with open('Tasks', 'rb') as file:
-        dict_tasks = pickle.load(file)
-    with open('Current-Tasks', 'rb') as file:
-        dict_current= pickle.load(file)
-    with open('Done-Tasks', 'rb') as file:
-        dict_done = pickle.load(file)
+    global dict_tasks, dict_current, dict_done
+    if os.path.exists("Tasks"):
+        with open("Tasks", "rb") as file:
+            dict_tasks = pickle.load(file)
+
+    if os.path.exists("Current-Tasks"):
+        with open("Current-Tasks", "rb") as file:
+            dict_current = pickle.load(file)
+
+    if os.path.exists("Done-Tasks"):
+        with open("Done-Tasks", "rb") as file:
+            dict_done = pickle.load(file)
 
 def newTask(classname ):
     dict_tasks[classname().getUrgency()] = classname().getContent()
